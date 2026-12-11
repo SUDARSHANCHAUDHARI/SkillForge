@@ -20,7 +20,11 @@ def compare_cmd(file_a: str, file_b: str):
         console.print(f"[red]Error:[/red] {e}")
         return
 
-    vec = TfidfVectorizer().fit_transform([text_a, text_b])
+    try:
+        vec = TfidfVectorizer().fit_transform([text_a, text_b])
+    except ValueError:  # empty vocabulary: both files blank or stop-words only
+        console.print("[red]Error:[/red] Nothing to compare: both files are empty.")
+        return
     sim = float(cosine_similarity(vec[0], vec[1])[0][0])
 
     color = "red" if sim >= 0.8 else "yellow" if sim >= 0.5 else "green"

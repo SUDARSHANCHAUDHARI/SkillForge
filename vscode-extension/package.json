@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "engines": { "vscode": "^1.80.0" },
   "main": "extension.js",
+  "capabilities": { "untrustedWorkspaces": { "supported": false, "description": "Runs python -m cli.main from the workspace." } },
 "contributes": {
     "commands": [
       { "command": "skillforge.audit", "title": "SkillForge: Audit" },
