@@ -7,7 +7,10 @@ def find_duplicates(skills, threshold=0.8):
     names = [s["name"] for s in skills]
     if not texts:
         return []
-    vec = TfidfVectorizer().fit_transform(texts)
+    try:
+        vec = TfidfVectorizer().fit_transform(texts)
+    except ValueError:  # empty vocabulary: every file is blank or stop-words only
+        return []
     sim = cosine_similarity(vec)
     res = []
     for i in range(len(names)):

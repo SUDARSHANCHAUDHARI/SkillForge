@@ -19,8 +19,8 @@ class SkillHandler(FileSystemEventHandler):
 
 
 def watch_cmd(path: str):
+    obs = Observer()
     try:
-        obs = Observer()
         obs.schedule(SkillHandler(path), path, recursive=True)
         obs.start()
         console.print(f"[green]Watching:[/green] {path}  (Ctrl+C to stop)")
@@ -32,4 +32,7 @@ def watch_cmd(path: str):
     except Exception as e:
         console.print(f"[red]Error:[/red] {e}")
     finally:
-        obs.join()
+        # schedule() fails on a bad path before start(); joining an unstarted thread raises.
+        if obs.is_alive():
+            obs.stop()
+            obs.join()
