@@ -1,5 +1,7 @@
 # SkillForge 🔨📚
 
+**Project page:** https://skillforge-ai.sudarshantechlabs.com
+
 **Generate a personalized skill development learning path — milestones, daily plan, curated resources, checkpoints, and career applications, all from a single skill input.**
 
 Enter a skill, your current level, target level, available time per day, and learning style, and get a complete learning roadmap: estimated total time, phased milestones with topics and projects, a day-by-day plan, key resources (books/courses/videos/practice), common mistakes, checkpoints to validate progress, and career applications.
